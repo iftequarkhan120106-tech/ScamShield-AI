@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScamShield AI - Scam Detector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            resize: vertical;
+            min-height: 150px;
+            font-family: inherit;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Styles for the new Report Button */
+        .btn-report {
+            background: #444; 
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        
+        .btn-report:hover {
+            background: #222;
+        }
+
+        .samples {
+            margin-top: 20px;
+        }
+
+        .samples p {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .sample-btn {
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9em;
+            display: block;
+            width: 100%;
+            text-align: left;
+            transition: background 0.2s;
+        }
+
+        .sample-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .result {
+            display: none;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 3px solid;
+        }
+
+        .result.safe {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .result.suspicious {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .result.scam {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .result h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .result .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .result.safe .badge {
+            background: #28a745;
+            color: white;
+        }
+
+        .result.suspicious .badge {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .result.scam .badge {
+            background: #dc3545;
+            color: white;
+        }
+
+        .result-section {
+            margin: 15px 0;
+        }
+
+        .result-section h3 {
+            font-size: 1.2em;
+            margin-bottom: 8px;
+        }
+
+        .result-section p {
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .warning {
+            background: #dc3545;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ScamShield AI</h1>
+            <p>AI-Powered Scam Detection System</p>
+        </div>
+
+        <div class="card">
+            <div class="input-group">
+                <label for="message">Enter Message to Analyze:</label>
+                <textarea id="message" placeholder="Paste suspicious SMS, email, WhatsApp message, or link here..."></textarea>
+            </div>
+
+            <button class="btn" id="analyzeBtn" onclick="analyzeMessage()">
+                Analyze Message
+            </button>
+
+            <div class="samples">
+                <p>Quick Test Samples:</p>
+                <button class="sample-btn" onclick="setSample(0)">
+                    Paytm KYC Scam - Urgent account verification
+                </button>
+                <button class="sample-btn" onclick="setSample(1)">
+                    Amazon Package - Legitimate tracking
+                </button>
+                <button class="sample-btn" onclick="setSample(2)">
+                    Bank Fraud - Suspicious activity call
+                </button>
+                <button class="sample-btn" onclick="setSample(3)">
+                    Friend Message - Casual meetup
+                </button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="color: white; font-size: 1.2em;">Analyzing message...</p>
+        </div>
+
+        <div class="result" id="result">
+            <h2 id="verdict">VERDICT</h2>
+            <span class="badge" id="riskBadge">Risk Level</span>
+            
+            <div class="result-section">
+                <h3>Analysis:</h3>
+                <p id="reason">Reason will appear here</p>
+            </div>
+
+            <div class="result-section">
+                <h3>Recommended Action:</h3>
+                <p id="advice">Advice will appear here</p>
+            </div>
+
+            <div class="warning" id="warning" style="display: none;">
+                WARNING: Do not click any links, reply, or share personal information. Report this to authorities if needed.
+            </div>
+
+            <div class="result-section" style="margin-top: 25px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 15px;">
+                <p style="font-size: 0.9em; font-weight: bold; color: #555;">Missed Detection? Help us learn.</p>
+                <p style="font-size: 0.85em; margin-bottom: 5px;">If this is a new scam that the AI missed, report it to update the database.</p>
+                <button class="btn-report" onclick="reportScam()">
+                    Report & Update Knowledge Base
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Powered by Claude AI | Always use your best judgment</p>
+            <p>Report actual scams to your local cybercrime authorities</p>
+        </div>
+    </div>
+
+    <script>
+        const samples = [
+            "Your Paytm account will be blocked today. Click here immediately to verify your KYC: http://paytm-verify-now.in",
+            "Hi! Your Amazon package is ready for delivery. Track here: https://amazon.com/track/12345",
+            "URGENT: Your bank account has suspicious activity. Call us immediately at 1-800-SCAM-NOW to verify your identity and PIN.",
+            "Hey! Long time no see. Are you free for coffee this weekend? - Sarah"
+        ];
+
+        function setSample(index) {
+            document.getElementById('message').value = samples[index];
+        }
+
+        async function analyzeMessage() {
+            const message = document.getElementById('message').value.trim();
+            
+            if (!message) {
+                alert('Please enter a message to analyze!');
+                return;
+            }
+
+            if (message.length > 5000) {
+                alert('Message too long! Maximum 5000 characters.');
+                return;
+            }
+
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            document.getElementById('analyzeBtn').disabled = true;
+
+            try {
+                const response = await fetch('/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                const data = await response.json();
+
+                if (data.error) {
+                    alert('Error: ' + data.error);
+                    return;
+                }
+
+                displayResult(data);
+            } catch (error) {
+                alert('Failed to analyze message. Please try again.');
+                console.error('Error:', error);
+            } finally {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('analyzeBtn').disabled = false;
+            }
+        }
+
+        function displayResult(data) {
+            const resultDiv = document.getElementById('result');
+            const verdict = data.verdict.toUpperCase();
+
+            document.getElementById('verdict').textContent = verdict;
+            document.getElementById('riskBadge').textContent = 'Risk: ' + data.risk_level;
+            document.getElementById('reason').textContent = data.reason;
+            document.getElementById('advice').textContent = data.advice;
+
+            resultDiv.className = 'result';
+            // Reset base classes
+            resultDiv.classList.remove('safe', 'suspicious', 'scam');
+
+            if (verdict === 'SAFE') {
+                resultDiv.classList.add('safe');
+            } else if (verdict === 'SUSPICIOUS') {
+                resultDiv.classList.add('suspicious');
+            } else if (verdict === 'SCAM') {
+                resultDiv.classList.add('scam');
+            }
+
+            if (verdict === 'SCAM') {
+                document.getElementById('warning').style.display = 'block';
+            } else {
+                document.getElementById('warning').style.display = 'none';
+            }
+
+            resultDiv.style.display = 'block';
+        }
+
+        // NEW: Function to handle the reporting logic
+        async function reportScam() {
+            const message = document.getElementById('message').value.trim();
+            
+            if (!message) {
+                alert('No message to report.');
+                return;
+            }
+
+            const confirmReport = confirm("Are you sure you want to add this pattern to the ScamShield Database?");
+            if (!confirmReport) return;
+
+
+            try {
+                const response = await fetch('/report', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ text: message })
+                });
+                
+                const data = await response.json();
+                
+                if (data.status === 'success') {
+                    alert("✅ Success! This scam pattern has been added to the AI memory.\n\nThe system is now smarter and will detect this pattern next time.");
+                } else {
+                    alert("Error reporting scam.");
+                }
+            } catch(e) {
+                console.error(e);
+                alert("Could not connect to server.");
+            }
+        }
+    </script>
+</body>
+</html>

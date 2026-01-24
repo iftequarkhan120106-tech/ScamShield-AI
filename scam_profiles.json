@@ -1,0 +1,62 @@
+[
+    {
+        "pattern_name": "Urgent KYC Link",
+        "indicators": "Mentions KYC expiry + Bit.ly link",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "Fake Job Offer",
+        "indicators": "WhatsApp message + High daily wage promise + Telegram link",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Your Paytm account will be blocked today. Click he...",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Your Paytm account will be blocked today. Click he...",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Your Paytm account will be blocked today. Click he...",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Hey! Long time no see. Are you free for coffee thi...",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Hi! Your Amazon package is ready for delivery. Tra...",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Your Paytm account will be blocked today. Click he...",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Your Paytm account will be blocked today. Click he...",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Hi! Your Amazon package is ready for delivery. Tra...",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Your Paytm account will be blocked today. Click he...",
+        "risk": "HIGH"
+    },
+    {
+        "pattern_name": "User Reported Scam",
+        "indicators": "Hey! Long time no see. Are you free for coffee thi...",
+        "risk": "HIGH"
+    }
+]
